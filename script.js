@@ -11,19 +11,19 @@ const closeFormBtn = document.getElementById("closeFormBtn");
 
 let carIdCounter = 0;
 
-
+// Show form
 addBtn.addEventListener("click", () => {
     carForm.classList.remove("hidden");
     addBtn.classList.add("hidden");
 });
 
-//fermer
+// Close form
 closeFormBtn.addEventListener("click", () => {
     carForm.classList.add("hidden");
     addBtn.classList.remove("hidden");
 });
 
-//enrgstrer
+// Save new car
 saveCarBtn.addEventListener("click", () => {
     const name = carNameInput.value.trim();
     const number = carNumberInput.value.trim();
@@ -37,85 +37,52 @@ saveCarBtn.addEventListener("click", () => {
 
     const car = document.createElement("div");
     car.classList.add("car");
-    car.setAttribute("draggable", "true");
     car.id = "car-" + carIdCounter;
 
     car.innerHTML = `
-        <strong>${name}</strong> <>
-        <span style="color: green ">${number}</span>
+        <strong>${name}</strong>
+        <span style="color: green">${number}</span>
     `;
-
-    addDragEvents(car);
 
     pendingContainer.appendChild(car);
     updatePendingText();
 
-    // Clear inputs and close popup
+    // Clear inputs & close popup
     carNameInput.value = "";
     carNumberInput.value = "";
     carForm.classList.add("hidden");
+    
+    addBtn.classList.remove("hidden");
 });
 
+//partie de parking par click;
+parkingPlaces.forEach(place => {
+    place.addEventListener("click", () => {
 
+        // If place has car already
+        if (place.children.length > 0) {
+            alert("This parking place is already occupied!");
+            return;
+        }
 
+        // Get the first car waiting
+        const firstCar = pendingContainer.querySelector(".car");
 
+        if (!firstCar) {
+            alert("No cars available!");
+            return;
+        }
 
+        // Move car into this parking place
+        place.appendChild(firstCar);
+        place.classList.add("occupied");
 
+        updatePendingText();
+    });
+});
 
-
-
-
-
-
-
-
-
-
-
-// Add drag functionality
-// function addDragEvents(car) {
-//     car.addEventListener("dragstart", (e) => {
-//         e.dataTransfer.setData("text/plain", car.id);
-//         car.classList.add("dragging");
-//     });
-
-//     car.addEventListener("dragend", () => {
-//         car.classList.remove("dragging");
-//     });
-// }
-
-// Parking places logic
-// parkingPlaces.forEach(place => {
-//     place.addEventListener("dragover", (e) => {
-//         e.preventDefault();
-//         place.classList.add("highlight");
-//     });
-
-//     place.addEventListener("dragleave", () => {
-//         place.classList.remove("highlight");
-//     });
-
-//     place.addEventListener("drop", (e) => {
-//         e.preventDefault();
-//         place.classList.remove("highlight");
-
-//         if (place.children.length > 0) {
-//             alert("This parking place is already occupied!");
-//             return;
-//         }
-
-//         const draggedCar = document.querySelector(".dragging");
-//         if (draggedCar) {
-//             place.appendChild(draggedCar);
-//             place.classList.add("occupied");
-//         }
-
-//         updatePendingText();
-//     });
-// });
-
-// // Update "No cars" text
-// function updatePendingText() {
-//     pendingText.style.display =
-//         pendingContainer.children.length > 0 ? "none" : "block";
-// }
+// Update "No cars" text
+function updatePendingText() {
+    pendingText.style.display =
+        pendingContainer.children.length > 0 ? "none" : "block";
+}
