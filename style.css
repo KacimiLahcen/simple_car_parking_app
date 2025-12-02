@@ -1,0 +1,91 @@
+
+body {
+    display: flex;
+    justify-content: center;
+    background-color: lightgray;
+}
+.hidden{
+    display: none;
+}
+section {
+    width: 90%;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-areas:
+        "header header header header header header header header header header"
+        "side side side side container container container container container container";
+}
+.nav-bar {
+    grid-area: header;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.pag {
+    padding: 10px;
+    margin: 10px;
+    text-align: center;
+    font-size: xx-large;
+}
+.parking-container {
+    grid-area: container;
+    border-radius: 20px;
+    background-color: white;
+}
+.carcontainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    justify-items: center;
+
+}
+.pending {
+    font-size: large;
+    margin-left: 10%;
+    color: gray;
+}
+#pendingContainer{
+    
+    width: 100%;
+}
+
+.car {
+    width: 80px;
+    height: 40px;
+    background: #3498db;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    margin: 10px 0;
+    cursor: grab;
+}
+
+.car.dragging {
+    opacity: 0.5;
+}
+
+.parkingPlace {
+    width: 90px;
+    height: 60px;
+    background-color: green;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 8px;
+    transition: .2s;
+}
+
+.parkingPlace.highlight {
+    background: #dfe6e9;
+}
+
+.parkingPlace.occupied {
+    background: red;
+    border-color: red;
+}

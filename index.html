@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Parking App</title>
+</head>
+<body>
+<section>
+    <div class="nav-bar">
+        <p class="pag">parking service</p>
+
+        <div id="carForm" class="popup hidden">
+            <div class="popup-content">
+                <h3>Add New Car</h3>
+                <input type="text" id="carName" placeholder="Owner Name">
+                <input type="text" id="carNumber" placeholder="Car Number">
+                <button id="saveCarBtn">Save</button>
+                <button id="closeFormBtn">Cancel</button>
+            </div>
+        </div>
+
+        <button id="addBtn" class="nav-btn" style="cursor: pointer;">add car</button>
+    </div>
+
+    <div class="side-bar">
+        <p class="pag">auto</p>
+        <p class="pending">No cars</p>
+        <div id="pendingContainer"></div>
+    </div>
+
+    <div class="parking-container">
+        <p class="pag">parking places</p>
+        <div class="carcontainer">
+            <div class="parkingPlace"></div>
+            <div class="parkingPlace"></div>
+            <div class="parkingPlace"></div>
+            <div class="parkingPlace"></div>
+            <div class="parkingPlace"></div>
+            <div class="parkingPlace"></div>
+            <div class="parkingPlace"></div>
+            <div class="parkingPlace"></div>
+            <div class="parkingPlace"></div>
+            <div class="parkingPlace"></div>
+            <div class="parkingPlace"></div>
+            <div class="parkingPlace"></div>
+        </div>
+    </div>
+</section>
+
+<script src="scriptx.js"></script>
+</body>
+</html>
